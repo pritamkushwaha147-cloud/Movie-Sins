@@ -30,3 +30,17 @@ create policy "Episodes public read" on public.episodes for select to anon,authe
 create policy "Admins manage episodes" on public.episodes for all to authenticated using(exists(select 1 from public.user_roles r where r.user_id=(select auth.uid()) and r.role='admin')) with check(exists(select 1 from public.user_roles r where r.user_id=(select auth.uid()) and r.role='admin'));
 create policy "Notifications self read" on public.user_notifications for select to authenticated using((select auth.uid())=user_id);
 create policy "Notifications self update" on public.user_notifications for update to authenticated using((select auth.uid())=user_id) with check((select auth.uid())=user_id);
+grant select, insert, update on public.profiles to authenticated;
+grant select on public.profiles to anon;
+grant select, insert, update, delete on public.title_links to authenticated;
+grant select on public.title_links to anon;
+grant select, insert, update, delete on public.watchlist to authenticated;
+grant select, insert, update, delete on public.reviews to authenticated;
+grant select on public.reviews to anon;
+grant select, insert, update on public.movie_requests to authenticated;
+grant insert on public.title_views to anon, authenticated;
+grant select on public.title_views to authenticated;
+grant select, insert, update, delete on public.recently_viewed to authenticated;
+grant select on public.seasons, public.episodes to anon, authenticated;
+grant insert, update, delete on public.seasons, public.episodes to authenticated;
+grant select, update, insert on public.user_notifications to authenticated;
